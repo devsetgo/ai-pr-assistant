@@ -29,7 +29,7 @@ inputs:
     required: false
     default: 'gpt-6.1-terra'
   anthropic_model:
-    description: 'Claude model to use when provider is anthropic, e.g. claude-haiku-4-5-20251001, claude-sonnet-5 or claude-opus-5. Models that think by default (Sonnet 5, Opus 5) spend part of max_tokens on thinking, so give them more headroom.'
+    description: 'Claude model to use when provider is anthropic, e.g. claude-haiku-4-5-20251001, claude-haiku-5-5, claude-sonnet-5-5 or claude-opus-5-5. Every Claude model newer than Haiku 4.5 thinks by default and spends part of max_tokens on it, so give those models more headroom.'
     required: false
     default: 'claude-haiku-4-5-20251001'
   max_tokens:
