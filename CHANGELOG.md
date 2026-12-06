@@ -9,6 +9,7 @@ _Changes since 26.10.31-001._
 
 #### What's Changed
 * Default to gpt-6.1-terra ahead of the gpt-5-mini shutdown
+* Update certifi to 2026.11.20 in the image to drop the compromised emSign ECC Root CA - G3 (GHSA-6q48-6c7w-9gw2)
 
 Generated Date: 2026 December 06, 16:59
 
