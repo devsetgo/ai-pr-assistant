@@ -83,7 +83,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
-          openai_model: gpt-5-mini
+          openai_model: gpt-6.1-terra
           allowed_users: "your-github-username,other-maintainer"
           overwrite_description: smart
           generate_title: true

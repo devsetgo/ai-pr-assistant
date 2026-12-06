@@ -2,7 +2,7 @@ import pytest
 
 from pr_description import existing_content as ec
 
-FOOTER = ec.ATTRIBUTION_TEMPLATE.format(model="gpt-5-mini")
+FOOTER = ec.ATTRIBUTION_TEMPLATE.format(model="gpt-6.1-terra")
 
 
 @pytest.mark.parametrize(

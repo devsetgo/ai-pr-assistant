@@ -15,7 +15,7 @@ Autofill the description (and optionally the title and labels) of your pull requ
 
 Inspired by the excellent work of [`platisd/openai-pr-description`](https://github.com/platisd/openai-pr-description)
 by Dimitris Platis, this project has since gone in its own direction —
-substantially updated for current OpenAI models (including the `gpt-5`
+substantially updated for current OpenAI models (including the `gpt-6`
 family) and extended with optional title generation, auto-labeling and
 breaking-change detection. See the [migration guide](MIGRATING.md) for
 its history and how it differs from upstream.
@@ -75,7 +75,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
-          openai_model: gpt-5-mini
+          openai_model: gpt-6.1-terra
           max_tokens: '6000'
           max_diff_tokens: '6000'
 ```

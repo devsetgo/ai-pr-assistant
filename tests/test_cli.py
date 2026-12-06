@@ -147,7 +147,7 @@ def test_attribution_footer_is_appended_by_default(github_client, generate_pr_co
     description_arg = github_client.update_description.call_args.args[1]
     assert description_arg.startswith("Adds a feature\n\n---\n<sub>")
     assert "devsetgo/ai-pr-assistant" in description_arg
-    assert "with gpt-5-mini</sub>" in description_arg
+    assert "with gpt-6.1-terra</sub>" in description_arg
 
 
 def test_attribution_footer_names_the_configured_model(
@@ -333,7 +333,7 @@ def test_default_provider_is_openai_and_ignores_the_anthropic_key(
     assert cli.main(ANTHROPIC_ARGV) == 0
 
     cli.llm.build_client.assert_called_once_with("sk-test", "", "")
-    assert generate_pr_content.call_args.args[1] == "gpt-5-mini"
+    assert generate_pr_content.call_args.args[1] == "gpt-6.1-terra"
     assert generate_pr_content.call_args.kwargs["temperature"] == 0.6
 
 
@@ -564,7 +564,7 @@ def test_smart_extend_does_not_stack_the_note_or_footer(
     monkeypatch, smart, generate_pr_content
 ):
     monkeypatch.setenv("INPUT_ATTRIBUTION", "true")
-    footer = cli.existing_content.ATTRIBUTION_TEMPLATE.format(model="gpt-5-mini")
+    footer = cli.existing_content.ATTRIBUTION_TEMPLATE.format(model="gpt-6.1-terra")
     note = cli.existing_content.format_breaking_note("Removed /v1")
     smart.get_pull_request.return_value["body"] = f"{note}\n\n{DETAILED}{footer}"
     _review_result(

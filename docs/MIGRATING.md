@@ -32,7 +32,9 @@ review them even if you don't plan to touch your workflow file.
   commit intended to default to `gpt-5-mini`, but `action.yml` still listed
   `gpt-4o-mini` as the default, so `INPUT_OPENAI_MODEL` was always
   `gpt-4o-mini` in practice regardless of that commit. This project's
-  `action.yml` genuinely defaults to `gpt-5-mini`. Separately, requests to
+  `action.yml` genuinely defaults to an OpenAI reasoning model: `gpt-5-mini`
+  at first, and `gpt-6.1-terra` since OpenAI retired `gpt-5-mini` on
+  Dec 11, 2026 (see the [Model reference](MODELS.md)). Separately, requests to
   GPT-5/o-series ("reasoning") models now correctly omit `temperature` and
   use `max_completion_tokens` instead of `max_tokens` — sending the old
   parameters to those models is rejected by the API with a 400 error, which

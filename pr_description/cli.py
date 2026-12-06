@@ -41,7 +41,7 @@ PROVIDER_LABELS: dict[str, str] = {"openai": "OpenAI", "anthropic": "Anthropic"}
 
 #: Default model per provider, used when the provider's model input is unset.
 DEFAULT_MODELS: dict[str, str] = {
-    "openai": "gpt-5-mini",
+    "openai": "gpt-6.1-terra",
     "anthropic": "claude-haiku-4-5-20251001",
 }
 
