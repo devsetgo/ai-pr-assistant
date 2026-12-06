@@ -1,6 +1,7 @@
 # Model reference: OpenAI and Claude
 
-A side-by-side of the models you can point this Action at, as of **2026-09-20**. It exists so
+A side-by-side of the models you can point this Action at. The OpenAI section is as of
+**2026-12-06** and the Claude section as of **2026-09-20**. It exists so
 you can compare options when choosing `openai_model` or `anthropic_model` without opening a
 dozen provider pages.
 
@@ -9,7 +10,7 @@ dozen provider pages.
 > **This page is provided for convenience only. Do not rely on it for pricing, budgeting, or
 > purchasing decisions.**
 >
-> - **The figures may be wrong for you.** They were gathered on **2026-09-20** from provider
+> - **The figures may be wrong for you.** They were gathered on the dates above from provider
 >   documentation, including pages viewed from a **personal account**, and may not reflect the
 >   prices, limits, or model availability that apply to **your** account, tier, region, or
 >   contract.
@@ -21,7 +22,7 @@ dozen provider pages.
 > - **It is not a quote, a guarantee, or an endorsement.** The providers' own pages are the only
 >   authoritative source (see [Sources](#sources)). Always check them before you rely on a number.
 > - **Being listed here does not mean the Action supports a model.** The Action's defaults are
->   `gpt-5-mini` and `claude-haiku-4-5-20251001`; other models are not guaranteed to work.
+>   `gpt-6.1-terra` and `claude-haiku-4-5-20251001`; other models are not guaranteed to work.
 >
 > This project is not affiliated with OpenAI or Anthropic. Product and model names belong to
 > their owners.
@@ -35,35 +36,45 @@ unless stated. Context, output, and cutoff figures are as the providers state th
 
 | Model | Context | Max input | Max output | Price / MTok (in / out) | Thinking | Default effort | Knowledge cutoff |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Astra | 1.05M | 922K | 128K | $8 / $40 | Reasoning; effort `none` rejected | Not stated on the model page | May 18, 2026 |
+| GPT-6.2 Sol | 1.05M | 922K | 128K | $2 / $10 | Reasoning; effort `none` rejected | Not stated on the model page | Jun 1, 2026 |
+| GPT-6.1 Terra (the Action's default) | 1.05M | 922K | 128K | $1 / $5 | Reasoning; effort `none` to `max` | `medium` | Jun 1, 2026 |
+| GPT-6 Luna | 1.05M | 922K | 128K | $0.10 / $0.50 | Reasoning; effort `none` to `max` | `medium` | May 18, 2026 |
 | GPT-6 Astra | 1.05M | 922K | 128K | $10 / $50 | Reasoning; effort `low` to `max` (no `none`) | Not stated on the model page | Apr 30, 2026 |
-| GPT-5.6 Sol | 1.05M | 922K | 128K | $4 / $20 (promotional pricing through at least Nov 21, 2026) | Reasoning; effort `none` to `max` | `medium` | Feb 16, 2026 |
+| GPT-5.6 Sol | 1.05M | 922K | 128K | $5 / $30 | Reasoning; effort `none` to `max` | `medium` | Feb 16, 2026 |
 | GPT-5.6 Terra | 1.05M | 922K | 128K | $2 / $12 | Reasoning; effort `none` to `max` | `medium` | Feb 16, 2026 |
 | GPT-5.6 Luna | 1.05M | 922K | 128K | $0.20 / $1.20 | Reasoning; effort `none` to `max` | `medium` | Feb 16, 2026 |
-| GPT-5 Mini (the Action's default) | 400K | 272K | 128K | $0.25 / $2 | Reasoning | Not stated on the model page | May 31, 2024 |
 
-The OpenAI pages used here give no latency rating. OpenAI offers Fast mode instead (about 2x the price for up to
-2.5x the speed). All of these take text and images in and give text out.
+The OpenAI pages used here give no latency rating. OpenAI offers Fast mode instead (2x the price).
+All of these take text and images in and give text out, and all list Chat Completions and
+Structured Outputs as supported, which is what this Action uses. The GPT-5.6 spec columns were
+carried over from the 2026-09-20 snapshot; only their prices were rechecked.
 
 ### Model IDs, pricing detail and availability
 
 | Model | Model ID | Cached input | Cache write | Batch / Flex (50% off) | Released | Retirement |
 | --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Astra | `gpt-6.2-astra` | $0.40 | $10 | $4 / $20 | Not stated | None announced |
+| GPT-6.2 Sol | `gpt-6.2-sol` | $0.10 | $2.50 | $1 / $5 | Not stated | None announced |
+| GPT-6.1 Terra | `gpt-6.1-terra` | $0.05 | $1.25 | $0.50 / $2.50 | Not stated | None announced |
+| GPT-6 Luna | `gpt-6-luna` | $0.01 | $0.125 | $0.05 / $0.25 | Not stated | None announced |
 | GPT-6 Astra | `gpt-6-astra` | $1 | $12.50 | $5 / $25 | Sep 3, 2026 | None announced |
-| GPT-5.6 Sol | `gpt-5.6-sol` (alias `gpt-5.6`) | $0.40 | $5 | $2 / $10 | Jul 9, 2026 | None announced |
+| GPT-5.6 Sol | `gpt-5.6-sol` (alias `gpt-5.6`) | $0.50 | Not rechecked | $2.50 / $15 | Jul 9, 2026 | None announced |
 | GPT-5.6 Terra | `gpt-5.6-terra` | $0.20 | $2.50 | $1 / $6 | Jul 9, 2026 | None announced |
 | GPT-5.6 Luna | `gpt-5.6-luna` | $0.02 | $0.25 | $0.10 / $0.60 | Jul 9, 2026 | None announced |
-| GPT-5 Mini | `gpt-5-mini` (snapshot `gpt-5-mini-2025-08-07`) | $0.025 | Not listed | Not listed | Aug 2025 (snapshot date) | Snapshot listed for removal on Dec 11, 2026 |
 
-- Prompts over 272K input tokens are priced at 2x input and 1.5x output for the whole request
-  (GPT-6 Astra and the GPT-5.6 models).
-- Cache writes are billed at 1.25x the uncached input rate.
+- Prompts over 272K input tokens are priced at 2x input and cache rates and 1.5x output for the
+  whole request.
+- Cache write prices are for 30-minute retention; 12-hour retention costs twice as much.
 - Regional processing (data residency) endpoints carry a 10% uplift for eligible models released
   on or after March 5, 2026.
-- OpenAI describes Sol, Terra and Luna as roughly the standard, mini and nano tiers of earlier
-  GPT-5 families.
-- OpenAI states that GPT-6 Astra does not support custom `temperature`, `top_p` or log
-  probabilities. The Action treats `gpt-6*` models like the other reasoning models, so it never
-  sends `temperature` to them and uses `max_completion_tokens`.
+- The pricing page also lists `gpt-6.1-sol` and `gpt-6-sol` (both $2 / $10). They're left out
+  of the tables because their model pages weren't checked.
+- OpenAI's model pages don't say whether these models accept a custom `temperature`. The Action
+  treats every `gpt-5*` and `gpt-6*` model as a reasoning model, so it never sends `temperature`
+  to them and uses `max_completion_tokens`.
+- `gpt-6-luna` supports function calling on Chat Completions only with `reasoning_effort: none`.
+  This Action doesn't use function calling, so that limit doesn't apply here.
 
 ## Claude (Anthropic)
 
@@ -96,13 +107,20 @@ Claude Fable 5.1, so it has no detail row below.
 - Sonnet 5 and Opus 5 think by default, and that counts against `max_tokens`. See
   [Choosing a provider](CONFIGURATION.md#choosing-a-provider).
 
-## Retirement dates for the defaults
+## Retirement dates
 
-Both default models have a date worth knowing about. These come from the same sources and carry
-the same disclaimer:
+These come from the same sources and carry the same disclaimer.
 
-- **`gpt-5-mini`:** OpenAI's deprecations page lists its snapshot, `gpt-5-mini-2025-08-07`, for
-  removal on **Dec 11, 2026**, with `gpt-5.6-terra` as the suggested replacement.
+- **`gpt-6.1-terra`** (the default): no retirement announced.
+- **`gpt-5-mini`** (the default before 2026-12-06): OpenAI shuts it down on **Dec 11, 2026**,
+  along with `gpt-5`, `gpt-5-nano`, `gpt-5-pro`, `o3` and `o3-pro` and their dated snapshots.
+  OpenAI's suggested replacements are `gpt-6.1-terra` for `gpt-5-mini`, `gpt-6-luna` for
+  `gpt-5-nano`, and `gpt-6.2-sol` for the rest. If your workflow sets `openai_model` to one of
+  these, change it before that date.
+- **`gpt-5.1`, `gpt-5.4-nano` and `gpt-5.3-codex`:** shutting down on **Apr 1, 2027**
+  (`gpt-6.2-sol`, or `gpt-6-luna` for `gpt-5.4-nano`).
+- **`gpt-4o` and `gpt-4o-mini` snapshots, and the `gpt-4.1` / `gpt-4.1-mini` snapshots:**
+  shutting down on **Jan 14, 2027**, with `gpt-6-luna` as the replacement.
 - **`claude-haiku-4-5-20251001`:** Anthropic lists its retirement as **not sooner than Oct 15,
   2026**. That is a floor, not a scheduled shutdown date.
 
@@ -110,14 +128,11 @@ If a default is retired, set `openai_model` or `anthropic_model` explicitly.
 
 ## Sources
 
-Compiled on 2026-09-20 from:
-
-- OpenAI: the [models](https://developers.openai.com/api/docs/models),
-  [pricing](https://developers.openai.com/api/docs/pricing),
-  [deprecations](https://developers.openai.com/api/docs/deprecations) and
-  [changelog](https://developers.openai.com/api/docs/changelog) pages, and the individual model
-  pages for `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna` and `gpt-5-mini`.
-- Anthropic: the [Claude models overview](https://platform.claude.com/docs/en/models/overview)
+- OpenAI (2026-12-06): the [pricing](https://developers.openai.com/api/docs/pricing) and
+  [deprecations](https://developers.openai.com/api/docs/deprecations) pages, and the individual
+  model pages for `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna` and
+  `gpt-6-astra`. The GPT-5.6 spec columns come from those models' pages as of 2026-09-20.
+- Anthropic (2026-09-20): the [Claude models overview](https://platform.claude.com/docs/en/models/overview)
   and the individual model pages for Haiku 4.5, Sonnet 5 and Opus 5, transcribed from
   screenshots taken from a personal account.
 

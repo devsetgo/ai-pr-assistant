@@ -283,7 +283,7 @@ def is_reasoning_model(model: str, override: bool | None = None) -> bool:
     """Decide whether ``model`` is a "reasoning" model needing different params.
 
     Args:
-        model: The model name, e.g. ``"gpt-5-mini"`` or ``"gpt-4o-mini"``.
+        model: The model name, e.g. ``"gpt-6.1-terra"`` or ``"gpt-4o-mini"``.
         override: When not ``None``, this value is returned as-is instead of
             inspecting ``model`` - an escape hatch for model names released
             after :data:`REASONING_MODEL_PREFIXES` was last updated.

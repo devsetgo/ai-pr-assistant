@@ -28,7 +28,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
-          openai_model: gpt-5-mini
+          openai_model: gpt-6.1-terra
           allowed_users: "your-github-username,maintainer-2"
           overwrite_description: smart
           generate_title: true
@@ -112,7 +112,7 @@ with either provider. Notes specific to Claude:
 | `allowed_users`         | Comma-separated GitHub usernames this Action will run for (case-insensitive, spaces ignored); empty runs for everyone | `` (all users) |
 | `overwrite_description` | `never`, `always` or `smart`: what to do with an existing description, see [Existing content](#existing-content-always-never-or-smart) | `never` |
 | `description_style`     | `rich` (emoji section headings and GitHub callouts) or `plain` (bold subheadings and bullets). Structured mode only | `rich` |
-| `openai_model`          | The [OpenAI model] to use when `provider` is `openai`, any model compatible with the chat completions endpoint | `gpt-5-mini` |
+| `openai_model`          | The [OpenAI model] to use when `provider` is `openai`, any model compatible with the chat completions endpoint | `gpt-6.1-terra` |
 | `temperature`           | Higher values make the model more creative (0-2). **Ignored for reasoning models** (`gpt-5*`, `gpt-6*`, `o1*`, `o3*`, `o4*`), which only support the default temperature, and always ignored with `provider: anthropic` | `0.6` |
 | `max_tokens`            | Maximum number of **output/completion tokens** the model may generate. Reasoning models spend part of this on hidden reasoning tokens before any visible output, so a large diff can need more headroom. It's a ceiling, so a smaller reply costs less | `6000` |
 

@@ -27,7 +27,7 @@ inputs:
   openai_model:
     description: 'OpenAI model to use when provider is openai, needs to be compatible with the chat/completions endpoint'
     required: false
-    default: 'gpt-5-mini'
+    default: 'gpt-6.1-terra'
   anthropic_model:
     description: 'Claude model to use when provider is anthropic, e.g. claude-haiku-4-5-20251001, claude-sonnet-5 or claude-opus-5. Models that think by default (Sonnet 5, Opus 5) spend part of max_tokens on thinking, so give them more headroom.'
     required: false

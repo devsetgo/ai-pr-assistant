@@ -73,7 +73,7 @@ def get_encoding(model: str) -> tiktoken.Encoding:
     """Look up the tiktoken encoding used to count tokens for ``model``.
 
     Args:
-        model: An OpenAI model name, e.g. ``"gpt-5-mini"``.
+        model: An OpenAI model name, e.g. ``"gpt-6.1-terra"``.
 
     Returns:
         The model's tiktoken encoding, or the :data:`_FALLBACK_ENCODING`
