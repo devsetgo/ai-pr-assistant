@@ -71,7 +71,7 @@ jobs:
 | `provider`          | `openai` (also covers Azure OpenAI) or `anthropic` (Claude, via the direct Anthropic API)     | `openai`            |
 | `openai_api_key`    | The [OpenAI API key] (or Azure OpenAI key). Required when `provider` is `openai`                                  | ``                  |
 | `anthropic_api_key` | The [Anthropic API key]. Required when `provider` is `anthropic`                              | ``                  |
-| `anthropic_model`   | The [Claude model] to use when `provider` is `anthropic`, e.g. `claude-haiku-4-5-20251001`, `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5` | `claude-haiku-4-5-20251001` |
+| `anthropic_model`   | The [Claude model] to use when `provider` is `anthropic`, e.g. `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-4-5-20251001` | `claude-haiku-5-5` |
 
 A minimal Claude workflow:
 
@@ -94,11 +94,12 @@ with either provider. Notes specific to Claude:
   reject sampling parameters, and the Anthropic SDK no longer exposes them, so the
   value is never sent, Haiku 4.5 included.
   `openai_model` and the Azure inputs are ignored too.
-- **Thinking models need headroom.** The default, Haiku 4.5, doesn't think.
-  Every newer Claude model (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2, and
-  Sonnet 5 and Opus 5) thinks by default, and that counts against `max_tokens`. If
+- **Thinking models need headroom.** Every Claude model newer than Haiku 4.5,
+  the default Haiku 5.5 included (and Sonnet 5.5, Opus 5.5, Fable 5.2, Sonnet 5
+  and Opus 5), thinks by default, and that counts against `max_tokens`. If
   thinking uses the whole budget, the run stops with the "empty description"
-  message rather than writing anything, so raise `max_tokens` for those models.
+  message rather than writing anything. The default `max_tokens` of 6000 was
+  enough for every model in testing; if you've set it lower, raise it.
 - **Refusals fail the run.** If Claude declines a request, the Action reports
   `Anthropic request failed` and leaves the pull request unchanged.
 - **Diff budgeting is approximate.** `max_diff_tokens` is counted with an

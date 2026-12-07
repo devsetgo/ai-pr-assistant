@@ -41,7 +41,7 @@ jobs:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }} # OpenAI (or Azure OpenAI) API key
           # provider: 'openai'                  # 'openai' (default) or 'anthropic'; anthropic needs anthropic_api_key + optionally anthropic_model
           # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          # anthropic_model: 'claude-haiku-4-5-20251001'
+          # anthropic_model: 'claude-haiku-5-5'
 
           # ---- Core behavior ----
           # pull_request_id: ''                # which PR to act on; auto-extracted from the event payload, only needed for manual/workflow_dispatch-style runs

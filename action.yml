@@ -29,9 +29,9 @@ inputs:
     required: false
     default: 'gpt-6.1-terra'
   anthropic_model:
-    description: 'Claude model to use when provider is anthropic, e.g. claude-haiku-4-5-20251001, claude-haiku-5-5, claude-sonnet-5-5 or claude-opus-5-5. Every Claude model newer than Haiku 4.5 thinks by default and spends part of max_tokens on it, so give those models more headroom.'
+    description: 'Claude model to use when provider is anthropic, e.g. claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5 or claude-haiku-4-5-20251001. Every Claude model newer than Haiku 4.5, the default included, thinks by default and spends part of max_tokens on it; the default max_tokens of 6000 leaves room for that.'
     required: false
-    default: 'claude-haiku-4-5-20251001'
+    default: 'claude-haiku-5-5'
   max_tokens:
     description: 'Maximum number of output/completion tokens the model may generate. Reasoning models (gpt-5*, gpt-6*, o1*, o3*, o4*) spend part of this budget on hidden reasoning tokens before any visible output, so a large diff can need more headroom than a classic model would. This is a ceiling, not a cost per run.'
     required: false

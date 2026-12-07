@@ -68,8 +68,8 @@ description both ways, without falling back to plain text and without running ou
 | [`claude-fable-5-2`](https://platform.claude.com/docs/en/models/fable-5-2/overview) | $8 / $40 | $0.157 | Needs 30-day data retention; zero-data-retention organizations are refused |
 | [`claude-opus-5-5`](https://platform.claude.com/docs/en/models/opus-5-5/overview) | $4 / $20 | $0.068 | Highest-quality option for most work |
 | [`claude-sonnet-5-5`](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | $2 / $10 | $0.037 |  |
-| [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | $0.10 / $0.50 | $0.002 | Lowest cost. $0.50 / $2.50 for prompts over 100K tokens |
-| [`claude-haiku-4-5-20251001`](https://platform.claude.com/docs/en/models/haiku-4-5/overview) | $1 / $5 | $0.009 | **Default**. The only one here that doesn't think by default |
+| [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | $0.10 / $0.50 | $0.002 | **Default**, and the lowest cost. $0.50 / $2.50 for prompts over 100K tokens |
+| [`claude-haiku-4-5-20251001`](https://platform.claude.com/docs/en/models/haiku-4-5/overview) | $1 / $5 | $0.009 | The default before 2026-12-07. The only one here that doesn't think by default |
 | [`claude-opus-5`](https://platform.claude.com/docs/en/models/opus-5/overview) | $5 / $25 | $0.084 |  |
 | [`claude-sonnet-5`](https://platform.claude.com/docs/en/models/sonnet-5/overview) | $2 / $10 | $0.032 |  |
 | [`claude-opus-4-8`](https://platform.claude.com/docs/en/models/opus-4-8/overview) | $5 / $25 | $0.064 |  |
@@ -84,7 +84,8 @@ description both ways, without falling back to plain text and without running ou
   aren't supported.
 - **Thinking models need headroom.** Every model above except `gpt-4.1-mini`, `gpt-4o-mini` and
   Claude Haiku 4.5 thinks before answering, and that counts against `max_tokens`. The default of
-  6000 was enough for all of them; the most any test call used was 2,584 tokens.
+  6000 was enough for all of them; the most any test call used was 2,584 tokens, by the Claude
+  default, Haiku 5.5.
 - **Not tested:** OpenAI's `-pro` models (`gpt-5.5-pro`, `gpt-5.4-pro`, `gpt-5.2-pro`), because
   of their price; Azure OpenAI deployments, which work if the deployment supports Chat
   Completions; and models OpenAI is retiring (`gpt-5.1`, `gpt-5.4-nano`, `gpt-5.3-codex`).
@@ -147,8 +148,8 @@ carried over from the 2026-09-20 snapshot; only their prices were rechecked.
 | Claude Fable 5.2 | 1M | 128K | $8 / $40 | Moderate | Adaptive (always on) | `high` | Jun 2026 |
 | Claude Opus 5.5 | 1M | 128K | $4 / $20 | Moderate | Adaptive (always on) | `medium` | Jun 2026 |
 | Claude Sonnet 5.5 | 1M | 128K | $2 / $10 | Fast | Adaptive | `high` | Jun 2026 |
-| Claude Haiku 5.5 | 1M | 128K | $0.10 / $0.50 (prompts up to 100K tokens) | Fastest | Adaptive | `medium` | Jun 2026 |
-| Claude Haiku 4.5 (the Action's default) | 200K | 64K | $1 / $5 | Not stated | Extended (off unless requested) | Not supported | Feb 2025 |
+| Claude Haiku 5.5 (the Action's default) | 1M | 128K | $0.10 / $0.50 (prompts up to 100K tokens) | Fastest | Adaptive | `medium` | Jun 2026 |
+| Claude Haiku 4.5 | 200K | 64K | $1 / $5 | Not stated | Extended (off unless requested) | Not supported | Feb 2025 |
 
 All of these take text and images in and give text out. Haiku 4.5 is no longer in Anthropic's
 "latest models" comparison, so it has no latency rating there. Its knowledge cutoff was carried
@@ -194,10 +195,11 @@ These come from the same sources and carry the same disclaimer.
   (`gpt-6.2-sol`, or `gpt-6-luna` for `gpt-5.4-nano`).
 - **`gpt-4o` and `gpt-4o-mini` snapshots, and the `gpt-4.1` / `gpt-4.1-mini` snapshots:**
   shutting down on **Jan 14, 2027**, with `gpt-6-luna` as the replacement.
-- **`claude-haiku-4-5-20251001`** (the Claude default): still **Active**. Its listed retirement
-  date, "not sooner than Oct 15, 2026", is a floor that has now passed, but no retirement has been
-  announced. Anthropic gives at least 60 days' notice before retiring a model. Its newer
-  replacement is `claude-haiku-5-5`.
+- **`claude-haiku-5-5`** (the Claude default): not sooner than Oct 7, 2027.
+- **`claude-haiku-4-5-20251001`** (the Claude default before 2026-12-07): still **Active**. Its
+  listed retirement date, "not sooner than Oct 15, 2026", is a floor that has now passed, but no
+  retirement has been announced. Anthropic gives at least 60 days' notice before retiring a model.
+  If your workflow sets `anthropic_model` to it, `claude-haiku-5-5` is the newer replacement.
 
 If a default is retired, set `openai_model` or `anthropic_model` explicitly.
 

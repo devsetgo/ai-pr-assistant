@@ -345,7 +345,7 @@ def test_anthropic_provider_uses_claude_client_key_and_haiku_default(
     assert cli.main(ANTHROPIC_ARGV) == 0
 
     anthropic_llm.build_client.assert_called_once_with("sk-ant-test")
-    assert anthropic_llm.generate.call_args.args[1] == "claude-haiku-4-5-20251001"
+    assert anthropic_llm.generate.call_args.args[1] == "claude-haiku-5-5"
     # Claude's generate_pr_content takes no temperature, so none may be passed.
     assert "temperature" not in anthropic_llm.generate.call_args.kwargs
     generate_pr_content.assert_not_called()

@@ -83,7 +83,7 @@ jobs:
 That's it — every new pull request without a description will get one.
 
 To use Claude instead of OpenAI, set `provider: anthropic` and pass an Anthropic key
-(the model defaults to `claude-haiku-4-5-20251001`; pick another with `anthropic_model`):
+(the model defaults to `claude-haiku-5-5`; pick another with `anthropic_model`):
 
 ```yaml
       - uses: devsetgo/ai-pr-assistant@main
@@ -101,7 +101,7 @@ Pick by how much each run may cost and how much your pull requests ask of the mo
 | Use case | OpenAI | Claude |
 | --- | --- | --- |
 | **Lowest cost:** high volume, routine pull requests | [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna)<br>$0.10 / $0.50, about $0.001 a run | [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/overview)<br>$0.10 / $0.50, about $0.002 a run |
-| **Default:** what you get with no model set | [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra)<br>$1 / $5, about $0.009 a run | [`claude-haiku-4-5-20251001`](https://platform.claude.com/docs/en/models/haiku-4-5/overview)<br>$1 / $5, about $0.009 a run |
+| **Default:** what you get with no model set | [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra)<br>$1 / $5, about $0.009 a run | [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/overview)<br>same as the lowest-cost row |
 | **Large or complex pull requests** | [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol)<br>$2 / $10, about $0.02 a run | [`claude-sonnet-5-5`](https://platform.claude.com/docs/en/models/sonnet-5-5/overview)<br>$2 / $10, about $0.04 a run |
 | **Highest quality** | [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra)<br>$8 / $40, about $0.07 a run | [`claude-opus-5-5`](https://platform.claude.com/docs/en/models/opus-5-5/overview)<br>$4 / $20, about $0.07 a run |
 
@@ -110,9 +110,9 @@ Pick by how much each run may cost and how much your pull requests ask of the mo
 - **"A run"** is one request with title, labels and breaking-change detection turned on, for a
   13-file, 110-line pull request at the default settings, measured on 2026-12-07. Bigger pull
   requests cost more, up to the `max_diff_tokens` limit.
-- **For most repositories the lowest-cost row is enough.** In testing, `claude-haiku-5-5` wrote
-  descriptions as good as or better than the Claude default, `claude-haiku-4-5-20251001`, at
-  about a sixth of the cost.
+- **For most repositories the lowest-cost row is enough.** On Claude that's already the default:
+  in testing, `claude-haiku-5-5` wrote descriptions as good as or better than
+  `claude-haiku-4-5-20251001`, the default before 2026-12-07, at about a sixth of the cost.
 - **Every model in the [compatible models list](MODELS.md#compatible-models) works**,
   including older and in-between ones not shown here.
 
