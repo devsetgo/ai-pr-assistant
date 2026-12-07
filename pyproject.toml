@@ -1,6 +1,6 @@
 [project]
 name = "ai-pr-assistant"
-version = "26.12.06-002"
+version = "26.12.06-003"
 description = "GitHub Action that autofills a pull request's description, title, and labels using OpenAI"
 requires-python = ">=3.12"
 

@@ -107,7 +107,7 @@ inputs:
 
 runs:
   using: 'docker'
-  image: 'docker://ghcr.io/devsetgo/ai-pr-assistant:26.12.06-002'
+  image: 'docker://ghcr.io/devsetgo/ai-pr-assistant:26.12.06-003'
 branding:
   icon: 'cpu'
   color: 'green'
