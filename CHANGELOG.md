@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 ## Latest Changes
+### 26.12.06-003
+
+_Changes since v26.12.06-002._
+
+#### What's Changed
+* **Breaking change:** Default Claude to claude-haiku-5-5. It thinks before answering, so workflows that set `max_tokens` well below the default of 6000 may need to raise it
+
+Generated Date: 2026 December 06, 19:43
+
 ### 26.12.06-002
 
 _Changes since v26.12.06-001._
