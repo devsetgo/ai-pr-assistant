@@ -127,7 +127,7 @@ def generate_pr_content(
 
     Args:
         client: A client from :func:`build_client`.
-        model: The Claude model to call, e.g. ``"claude-haiku-4-5-20251001"``.
+        model: The Claude model to call, e.g. ``"claude-haiku-5-5"``.
         pull_request_title: The pull request's current title.
         completion_prompt: The assembled prompt describing the change.
         structured: When ``True``, request the JSON-schema response carrying
