@@ -1,8 +1,10 @@
 # Model reference: OpenAI and Claude
 
-A side-by-side of the models you can point this Action at, as of **2026-12-06**. It exists so
-you can compare options when choosing `openai_model` or `anthropic_model` without opening a
-dozen provider pages.
+The models tested to work with this Action, and a side-by-side of what each provider offers, as
+of **2026-12-06** (compatibility tested on **2026-12-07**). It exists so you can compare options
+when choosing `openai_model` or `anthropic_model` without opening a dozen provider pages. For
+recommendations by cost and use case, see
+[Choosing a model](index.md#choosing-a-model).
 
 ## ⚠️ Important disclaimer: read this first
 
@@ -20,14 +22,75 @@ dozen provider pages.
 >   little notice. Nothing here is updated automatically.
 > - **It is not a quote, a guarantee, or an endorsement.** The providers' own pages are the only
 >   authoritative source (see [Sources](#sources)). Always check them before you rely on a number.
-> - **Being listed here does not mean the Action supports a model.** The Action's defaults are
->   `gpt-6.1-terra` and `claude-haiku-4-5-20251001`; other models are not guaranteed to work.
+> - **Compatibility is a snapshot, not a promise.** The models under
+>   [Compatible models](#compatible-models) worked on 2026-12-07. Providers can change a model's
+>   behavior or retire it later, and models not on that list aren't guaranteed to work.
 >
 > This project is not affiliated with OpenAI or Anthropic. Product and model names belong to
 > their owners.
 
 All prices are US dollars per **million tokens** (MTok), for the standard tier, "input / output"
 unless stated. Context, output, and cutoff figures are as the providers state them.
+
+## Compatible models
+
+Each model below was run through this Action's own requests on 2026-12-07: the structured
+request (title, labels and breaking-change detection on) and the plain-text request, on a real
+13-file, 110-line pull request at the default settings. Every one returned a complete
+description both ways, without falling back to plain text and without running out of
+`max_tokens`. The test cost column is what that structured request cost.
+
+### OpenAI
+
+| Model | Price / MTok (in / out) | Test cost | Notes |
+| --- | --- | --- | --- |
+| [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | $8 / $40 | $0.067 | Highest-quality OpenAI option |
+| [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | $2 / $10 | $0.016 | OpenAI's suggested replacement for `gpt-5`, `o3` and `gpt-5.1` |
+| [`gpt-6.1-sol`](https://developers.openai.com/api/docs/models/gpt-6.1-sol) | $2 / $10 | $0.019 |  |
+| [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $1 / $5 | $0.009 | **Default** |
+| [`gpt-6-sol`](https://developers.openai.com/api/docs/models/gpt-6-sol) | $2 / $10 | $0.019 |  |
+| [`gpt-6-astra`](https://developers.openai.com/api/docs/models/gpt-6-astra) | $10 / $50 | $0.091 | Costs more than `gpt-6.2-astra` |
+| [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) | $0.10 / $0.50 | $0.001 | Lowest cost |
+| [`gpt-5.6-sol`](https://developers.openai.com/api/docs/models/gpt-5.6-sol) | $5 / $30 | $0.051 |  |
+| [`gpt-5.6-terra`](https://developers.openai.com/api/docs/models/gpt-5.6-terra) | $2 / $12 | $0.018 |  |
+| [`gpt-5.6-luna`](https://developers.openai.com/api/docs/models/gpt-5.6-luna) | $0.20 / $1.20 | $0.002 |  |
+| [`gpt-5.5`](https://developers.openai.com/api/docs/models/gpt-5.5) | $5 / $30 | $0.051 |  |
+| [`gpt-5.4`](https://developers.openai.com/api/docs/models/gpt-5.4) | $2.50 / $15 | $0.022 |  |
+| [`gpt-5.4-mini`](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | $0.75 / $4.50 | $0.007 |  |
+| [`gpt-5.2`](https://developers.openai.com/api/docs/models/gpt-5.2) | $1.75 / $14 | $0.017 |  |
+| [`gpt-4.1-mini`](https://developers.openai.com/api/docs/models/gpt-4.1-mini) | $0.40 / $1.60 | $0.003 | Not a reasoning model, so `temperature` applies. Its dated snapshots retire Jan 14, 2027 |
+| [`gpt-4o-mini`](https://developers.openai.com/api/docs/models/gpt-4o-mini) | $0.15 / $0.60 | $0.001 | Not a reasoning model, so `temperature` applies. Its dated snapshots retire Jan 14, 2027 |
+
+### Claude
+
+| Model | Price / MTok (in / out) | Test cost | Notes |
+| --- | --- | --- | --- |
+| [`claude-fable-5-2`](https://platform.claude.com/docs/en/models/fable-5-2/overview) | $8 / $40 | $0.157 | Needs 30-day data retention; zero-data-retention organizations are refused |
+| [`claude-opus-5-5`](https://platform.claude.com/docs/en/models/opus-5-5/overview) | $4 / $20 | $0.068 | Highest-quality option for most work |
+| [`claude-sonnet-5-5`](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | $2 / $10 | $0.037 |  |
+| [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | $0.10 / $0.50 | $0.002 | Lowest cost. $0.50 / $2.50 for prompts over 100K tokens |
+| [`claude-haiku-4-5-20251001`](https://platform.claude.com/docs/en/models/haiku-4-5/overview) | $1 / $5 | $0.009 | **Default**. The only one here that doesn't think by default |
+| [`claude-opus-5`](https://platform.claude.com/docs/en/models/opus-5/overview) | $5 / $25 | $0.084 |  |
+| [`claude-sonnet-5`](https://platform.claude.com/docs/en/models/sonnet-5/overview) | $2 / $10 | $0.032 |  |
+| [`claude-opus-4-8`](https://platform.claude.com/docs/en/models/opus-4-8/overview) | $5 / $25 | $0.064 |  |
+| [`claude-sonnet-4-6`](https://platform.claude.com/docs/en/models/sonnet-4-6/overview) | $3 / $15 | $0.032 |  |
+
+### What "compatible" needs, and what wasn't tested
+
+- **OpenAI:** a model that takes Chat Completions requests. Structured Outputs (JSON schema) is
+  needed for titles, labels, breaking-change detection and `smart` mode; without it the Action
+  falls back to a plain-text description. Every model above supports both.
+- **Claude:** the direct Claude API only. Amazon Bedrock, Google Cloud and Microsoft Foundry
+  aren't supported.
+- **Thinking models need headroom.** Every model above except `gpt-4.1-mini`, `gpt-4o-mini` and
+  Claude Haiku 4.5 thinks before answering, and that counts against `max_tokens`. The default of
+  6000 was enough for all of them; the most any test call used was 2,584 tokens.
+- **Not tested:** OpenAI's `-pro` models (`gpt-5.5-pro`, `gpt-5.4-pro`, `gpt-5.2-pro`), because
+  of their price; Azure OpenAI deployments, which work if the deployment supports Chat
+  Completions; and models OpenAI is retiring (`gpt-5.1`, `gpt-5.4-nano`, `gpt-5.3-codex`).
+- **No longer usable:** `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and `o3-pro` shut
+  down on Dec 11, 2026, and Claude Sonnet 4.5 retired on Nov 30, 2026. See
+  [Retirement dates](#retirement-dates).
 
 ## OpenAI
 
