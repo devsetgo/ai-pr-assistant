@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 ## Latest Changes
+### 26.12.06-002
+
+_Changes since v26.12.06-001._
+
+#### What's Changed
+* docs: list compatible models and recommend one per use case
+* docs: refresh the Claude model reference
+* fix(deps): update openai to 3.41.0 and anthropic to 2.3.0
+* Updated GitHub Actions dependencies: release-drafter, release-drafter/autolabeler, docker/login-action, and SonarSource/sonarqube-scan-action
+
+Generated Date: 2026 December 06, 19:31
+
 ### 26.12.06-001
 
 _Changes since 26.10.31-001._
