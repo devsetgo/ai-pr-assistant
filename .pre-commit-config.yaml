@@ -9,7 +9,7 @@ repos:
         files: ^(README\.md|scripts/sync_docs_index\.py)$
         pass_filenames: false
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.8
+    rev: v0.16.9
     hooks:
       - id: ruff-check
         args: [--fix]
